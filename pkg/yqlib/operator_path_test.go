@@ -140,6 +140,27 @@ var pathOperatorScenarios = []expressionScenario{
 		},
 	},
 	{
+		description: "Delete a missing array index",
+		skipDoc:     true,
+		document:    `[a, b]`,
+		expression:  `delpaths([[4]])`,
+		expected:    []string{"D0, P[], (!!seq)::[a, b]\n"},
+	},
+	{
+		description: "Delete a path through a missing array index",
+		skipDoc:     true,
+		document:    `a: [cat, frog]`,
+		expression:  `delpaths([["a", 4, "missing"]])`,
+		expected:    []string{"D0, P[], (!!map)::a: [cat, frog]\n"},
+	},
+	{
+		description: "Missing array paths do not affect negative indices",
+		skipDoc:     true,
+		document:    `[a, b, c, d]`,
+		expression:  `delpaths([[8], [-1]])`,
+		expected:    []string{"D0, P[], (!!seq)::[a, b, c]\n"},
+	},
+	{
 		description: "Delete splat",
 		skipDoc:     true,
 		document:    `a: [cat, frog]`,

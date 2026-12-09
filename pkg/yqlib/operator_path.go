@@ -128,7 +128,7 @@ func delPathsOperator(d *dataTreeNavigator, context Context, expressionNode *Exp
 			return Context{}, err
 		}
 
-		childTraversalExp := createTraversalTree(childPath, traversePreferences{}, false)
+		childTraversalExp := createTraversalTree(childPath, traversePreferences{DontAutoCreate: true}, false)
 		deleteChildOp := &Operation{OperationType: deleteChildOpType}
 
 		deleteChildOpNode := &ExpressionNode{
